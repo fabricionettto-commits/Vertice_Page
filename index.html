@@ -1,0 +1,1015 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vertice | Vidro e Estrutura Metálica</title>
+  <meta name="description"
+    content="Soluções em vidro, aço e estruturas metálicas para projetos residenciais, comerciais e industriais em Santos e região." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #070707;
+      --graphite: #151515;
+      --steel: #2a2f33;
+      --glass: #d8edf2;
+      --gold: #c8a45d;
+      --white: #ffffff;
+      --muted: #b8b8b8;
+      --line: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 10;
+      background: rgba(7, 7, 7, 0.72);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-mark {
+      width: 52px;
+      height: 52px;
+      display: block;
+      flex: 0 0 auto;
+    }
+
+    .logo-mark svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .brand-text small {
+      color: var(--muted);
+      font-size: 0.76rem;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      color: #d9d9d9;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #111;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(200, 164, 93, 0.24);
+    }
+
+    .btn-outline {
+      border-color: rgba(255, 255, 255, 0.28);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(200, 164, 93, 0.16), transparent 24%),
+        linear-gradient(135deg, #020202 0%, #101010 48%, #050505 100%);
+      animation: introExit 4.8s ease forwards;
+    }
+
+    .intro-screen::before,
+    .intro-screen::after {
+      content: '';
+      position: absolute;
+      inset: -20%;
+      pointer-events: none;
+    }
+
+    .intro-screen::before {
+      background:
+        linear-gradient(105deg, transparent 0 34%, rgba(255, 255, 255, 0.08) 35%, transparent 37%),
+        linear-gradient(105deg, transparent 0 52%, rgba(200, 164, 93, 0.28) 53%, transparent 55%),
+        linear-gradient(105deg, transparent 0 67%, rgba(255, 255, 255, 0.05) 68%, transparent 70%);
+      transform: translateX(-38%);
+      animation: introSweep 2.8s ease-out forwards;
+    }
+
+    .intro-screen::after {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 86px 86px;
+      opacity: 0.22;
+      transform: perspective(800px) rotateX(64deg) translateY(28%);
+      transform-origin: center bottom;
+    }
+
+    .intro-brand {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      justify-items: center;
+      text-align: center;
+      padding: 32px;
+      animation: introBrand 3.7s cubic-bezier(.2, .8, .2, 1) forwards;
+    }
+
+    .intro-logo {
+      width: clamp(86px, 13vw, 140px);
+      margin-bottom: 24px;
+      filter: drop-shadow(0 20px 40px rgba(200, 164, 93, 0.22));
+    }
+
+    .intro-brand h2 {
+      font-size: clamp(2.7rem, 8vw, 7.5rem);
+      letter-spacing: 0;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      text-shadow: 0 24px 70px rgba(0, 0, 0, 0.76);
+    }
+
+    .intro-brand p {
+      color: #f2d18a;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1rem, 2vw, 1.7rem);
+      font-weight: 700;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+    }
+
+    @keyframes introSweep {
+      0% {
+        transform: translateX(-42%);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateX(42%);
+        opacity: 0.82;
+      }
+    }
+
+    @keyframes introBrand {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.92);
+        filter: blur(12px);
+      }
+
+      28%,
+      78% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-18px) scale(1.03);
+        filter: blur(8px);
+      }
+    }
+
+    @keyframes introExit {
+      0%,
+      82% {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      100% {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+    }
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding-top: 90px;
+      background:
+        linear-gradient(90deg, rgba(7, 7, 7, 0.96) 0%, rgba(7, 7, 7, 0.76) 45%, rgba(7, 7, 7, 0.28) 100%),
+        url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      margin-bottom: 20px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.08;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5.9rem);
+      letter-spacing: -3px;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      font-size: 1.18rem;
+      color: #dfdfdf;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 46px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      max-width: 650px;
+      border-top: 1px solid var(--line);
+      padding-top: 28px;
+      gap: 18px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.6rem;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--gold);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 58px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3.7rem);
+      letter-spacing: -1.8px;
+    }
+
+    .section-head p {
+      color: #cfcfcf;
+      font-size: 1.03rem;
+    }
+
+    .about {
+      background: linear-gradient(180deg, var(--black), #101010);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .about-img {
+      border-radius: 28px;
+      overflow: hidden;
+      min-height: 480px;
+      background: url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1300&q=85') center/cover no-repeat;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.46);
+    }
+
+    .about-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 42px;
+    }
+
+    .about-card h2 {
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      margin-bottom: 22px;
+    }
+
+    .about-card p {
+      color: #d4d4d4;
+      margin-bottom: 18px;
+    }
+
+    .services {
+      background: #0d0d0d;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      min-height: 330px;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--line);
+      background: var(--graphite);
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.10), rgba(0, 0, 0, 0.86));
+    }
+
+    .service-card:nth-child(1) {
+      background: url('https://unsplash.com/photos/j2JrGT9QsPI/download?force=true&w=1100') center/cover no-repeat;
+    }
+
+    .service-card:nth-child(2) {
+      background: url('https://unsplash.com/photos/o0aygXDzegs/download?force=true&w=1100') center/cover no-repeat;
+    }
+
+    .service-card:nth-child(3) {
+      background: url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1100&q=85') center/cover no-repeat;
+    }
+
+    .service-card:nth-child(4) {
+      background: url('https://unsplash.com/photos/OUQS4yKF0YU/download?force=true&w=1100') center/cover no-repeat;
+    }
+
+    .service-card:nth-child(5) {
+      background: url('https://unsplash.com/photos/MUxzsyF6yIk/download?force=true&w=1100') center/cover no-repeat;
+    }
+
+    .service-card:nth-child(6) {
+      background: url('https://1.bp.blogspot.com/-8TVtHnKQcSI/TmhW8hGMnQI/AAAAAAAABBM/X76bs2EFGjg/s640/Gafisa-garagem%2BAlphaville2.jpg') center/cover no-repeat;
+    }
+
+    .service-content {
+      position: absolute;
+      z-index: 1;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+    }
+
+    .service-content span {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .service-content h3 {
+      margin: 10px 0 10px;
+      font-size: 1.45rem;
+    }
+
+    .service-content p {
+      color: #d8d8d8;
+      font-size: 0.95rem;
+    }
+
+    .projects {
+      background: linear-gradient(180deg, #0d0d0d, #151515);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+    }
+
+    .project-main,
+    .project-side {
+      display: grid;
+      gap: 22px;
+    }
+
+    .project-photo {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      min-height: 310px;
+      border: 1px solid var(--line);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .project-photo.large {
+      min-height: 642px;
+      background-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.84)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85');
+    }
+
+    .project-side .project-photo:nth-child(1) {
+      background-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.84)), url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85');
+    }
+
+    .project-side .project-photo:nth-child(2) {
+      background-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.84)), url('https://unsplash.com/photos/KPnBqRKPV8g/download?force=true&w=1000');
+    }
+
+    .project-label {
+      position: absolute;
+      left: 24px;
+      bottom: 24px;
+      right: 24px;
+    }
+
+    .project-label strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25rem;
+    }
+
+    .project-label span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .differentials {
+      background: #101010;
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .diff-card {
+      padding: 30px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--line);
+    }
+
+    .diff-card span {
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .diff-card h3 {
+      margin: 16px 0 10px;
+      font-size: 1.16rem;
+    }
+
+    .diff-card p {
+      color: #cfcfcf;
+      font-size: 0.92rem;
+    }
+
+    .cta {
+      padding: 110px 0;
+      background:
+        linear-gradient(90deg, rgba(7, 7, 7, 0.96), rgba(7, 7, 7, 0.56)),
+        url('https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+    }
+
+    .cta-box {
+      max-width: 780px;
+    }
+
+    .cta h2 {
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .cta p {
+      color: #dfdfdf;
+      font-size: 1.12rem;
+      margin-bottom: 32px;
+    }
+
+    footer {
+      padding: 46px 0;
+      background: #050505;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    footer p,
+    footer a,
+    footer li {
+      color: #c7c7c7;
+      font-size: 0.94rem;
+    }
+
+    footer ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    footer h4 {
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 14px;
+      color: var(--white);
+    }
+
+    .copy {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: #8f8f8f;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .section-head,
+      .about-grid,
+      .project-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .diff-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .project-photo.large {
+        min-height: 420px;
+      }
+    }
+
+    @media (max-width: 620px) {
+
+      .service-grid,
+      .diff-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        height: 72px;
+      }
+
+      .brand-text small {
+        display: none;
+      }
+
+      .hero {
+        padding: 120px 0 70px;
+      }
+
+      section {
+        padding: 72px 0;
+      }
+
+      .about-card {
+        padding: 28px;
+      }
+
+      h1 {
+        letter-spacing: -1.6px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro-screen {
+        animation-duration: 1.6s;
+      }
+
+      .intro-screen::before,
+      .intro-brand {
+        animation-duration: 1.2s;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="intro-screen" aria-hidden="true">
+    <div class="intro-brand">
+      <svg class="intro-logo" viewBox="0 0 64 64" role="img" aria-label="Logo Vertice">
+        <path d="M9 14 L32 6 L55 14 L55 21 L35 51 L29 51 L9 21 Z" fill="rgba(255,255,255,0.02)" stroke="#c8a45d" stroke-width="2" />
+        <path d="M18 18 L31 45 L45 18 L38 18 L31 33 L24 18 Z" fill="#c8a45d" />
+        <path d="M38 9 L29 32 L39 29 L31 55 L50 24 L39 27 L47 9 Z" fill="#f0c779" opacity="0.92" />
+      </svg>
+      <h2>Vertice</h2>
+      <p>Precisão em vidro, estrutura em aço</p>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="Vertice">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img" aria-label="Logo Vertice">
+            <path d="M9 14 L32 6 L55 14 L55 21 L35 51 L29 51 L9 21 Z" fill="rgba(255,255,255,0.02)" stroke="#c8a45d" stroke-width="2" />
+            <path d="M18 18 L31 45 L45 18 L38 18 L31 33 L24 18 Z" fill="#c8a45d" />
+            <path d="M38 9 L29 32 L39 29 L31 55 L50 24 L39 27 L47 9 Z" fill="#f0c779" opacity="0.92" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>Vertice</strong>
+          <small>Vidro e Aço</small>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato" class="btn btn-primary">Solicitar orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-content">
+        <span class="eyebrow">Vidro • Aço • Estrutura</span>
+        <h1>Precisão em vidro, estrutura em aço.</h1>
+        <p>
+          Projetos residenciais, comerciais e industriais com acabamento premium,
+          segurança na execução e atenção aos detalhes em cada entrega.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contato" class="btn btn-primary">Falar com especialista</a>
+          <a href="#projetos" class="btn btn-outline">Ver projetos</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>Glass</strong>
+            <span>Box, fachadas, guarda-corpo e divisórias.</span>
+          </div>
+          <div class="stat">
+            <strong>Steel</strong>
+            <span>Estruturas metálicas, grades, portões e coberturas.</span>
+          </div>
+          <div class="stat">
+            <strong>Care</strong>
+            <span>Entrega técnica, limpa e acompanhada de perto.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div class="container about-grid">
+        <div class="about-img" aria-label="Estrutura metálica e vidro em obra"></div>
+        <div class="about-card">
+          <span class="eyebrow">Nossa essência</span>
+          <h2>Feito para quem busca beleza, segurança e confiança.</h2>
+          <p>
+            A Vertice nasceu da vontade de transformar projetos em soluções reais,
+            unindo resistência, acabamento e cuidado em cada etapa.
+          </p>
+          <p>
+            Mais do que vidro e aço, entregamos estrutura, proteção e percepção de valor.
+            Cada detalhe importa: da medição ao acabamento final.
+          </p>
+          <p>
+            Atuamos em ambientes residenciais, comerciais e industriais, sempre com uma visão simples:
+            entender a necessidade, propor a melhor solução e executar com padrão profissional.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="servicos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Soluções</span>
+            <h2>Do detalhe residencial à estrutura corporativa.</h2>
+          </div>
+          <p>
+            Trabalhamos com soluções sob medida para quem precisa de acabamento bonito,
+            material resistente e instalação bem feita. Na prática, cada projeto é tratado como único.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-content">
+              <span>Residencial</span>
+              <h3>Box de vidro sob medida</h3>
+              <p>Instalação limpa, segura e com acabamento alinhado ao ambiente.</p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-content">
+              <span>Interiores</span>
+              <h3>Espelhos e divisórias</h3>
+              <p>Soluções para ampliar, dividir e valorizar ambientes com elegância.</p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-content">
+              <span>Corporativo</span>
+              <h3>Fachadas e salas comerciais</h3>
+              <p>Vidro, alumínio e aço aplicados em projetos modernos e funcionais.</p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-content">
+              <span>Segurança</span>
+              <h3>Guarda-corpo e corrimão</h3>
+              <p>Proteção com estética, respeitando a necessidade de cada espaço.</p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-content">
+              <span>Industrial</span>
+              <h3>Grades e estruturas metálicas</h3>
+              <p>Aplicações para áreas operacionais, terminais, depósitos e empresas.</p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-content">
+              <span>Externo</span>
+              <h3>Portões e coberturas</h3>
+              <p>Projetos sob medida com foco em resistência, uso diário e acabamento.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projetos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Aplicações</span>
+            <h2>Projetos que combinam estética e função.</h2>
+          </div>
+          <p>
+            Cada ambiente pede uma solução diferente. Por isso olhamos medida, uso,
+            segurança, prazo e acabamento antes de executar.
+          </p>
+        </div>
+
+        <div class="project-grid">
+          <div class="project-main">
+            <div class="project-photo large">
+              <div class="project-label">
+                <strong>Fachadas comerciais e corporativas</strong>
+                <span>Vidro, estrutura e presença visual para empresas.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-side">
+            <div class="project-photo">
+              <div class="project-label">
+                <strong>Ambientes residenciais</strong>
+                <span>Box, espelhos, guarda-corpo e acabamento interno.</span>
+              </div>
+            </div>
+            <div class="project-photo">
+              <div class="project-label">
+                <strong>Estruturas técnicas</strong>
+                <span>Grades, proteções e soluções metálicas sob medida.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="differentials">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Por que escolher</span>
+            <h2>O cuidado aparece no acabamento.</h2>
+          </div>
+          <p>
+            Um bom projeto não depende só do material. Depende de leitura técnica,
+            organização, comunicação e execução bem acompanhada.
+          </p>
+        </div>
+
+        <div class="diff-grid">
+          <div class="diff-card">
+            <span>01</span>
+            <h3>Medição correta</h3>
+            <p>Antes de produzir, checamos o espaço e entendemos a necessidade real.</p>
+          </div>
+          <div class="diff-card">
+            <span>02</span>
+            <h3>Acabamento premium</h3>
+            <p>Detalhes bem feitos para deixar o projeto bonito, seguro e durável.</p>
+          </div>
+          <div class="diff-card">
+            <span>03</span>
+            <h3>Execução organizada</h3>
+            <p>Planejamento simples, prazo claro e acompanhamento do início ao fim.</p>
+          </div>
+          <div class="diff-card">
+            <span>04</span>
+            <h3>Visão técnica</h3>
+            <p>Soluções pensadas para uso diário, manutenção e segurança do ambiente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contato">
+      <div class="container cta-box">
+        <span class="eyebrow">Orçamento</span>
+        <h2>Vamos transformar sua ideia em uma solução real?</h2>
+        <p>
+          Envie uma foto do local, medidas aproximadas ou uma breve descrição do que precisa.
+          A Vertice analisa e orienta o melhor caminho para o seu projeto.
+        </p>
+        <a class="btn btn-primary"
+          href="https://wa.me/5513999999999?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento%20com%20a%20V%C3%A9rtice%20Glass%20%26%20Steel."
+          target="_blank" rel="noopener">Solicitar orçamento pelo WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom: 18px;">
+            <div class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" role="img" aria-label="Logo Vertice">
+                <path d="M9 14 L32 6 L55 14 L55 21 L35 51 L29 51 L9 21 Z" fill="rgba(255,255,255,0.02)" stroke="#c8a45d" stroke-width="2" />
+                <path d="M18 18 L31 45 L45 18 L38 18 L31 33 L24 18 Z" fill="#c8a45d" />
+                <path d="M38 9 L29 32 L39 29 L31 55 L50 24 L39 27 L47 9 Z" fill="#f0c779" opacity="0.92" />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <strong>Vertice</strong>
+              <small>Vidro e Aço</small>
+            </div>
+          </div>
+          <p>
+            Soluções em vidro e estrutura metálica para projetos residenciais,
+            comerciais e industriais em Santos, São Vicente e região.
+          </p>
+        </div>
+
+        <div>
+          <h4>Serviços</h4>
+          <ul>
+            <li>Box de vidro</li>
+            <li>Guarda-corpo</li>
+            <li>Fachadas</li>
+            <li>Estruturas metálicas</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contato</h4>
+          <ul>
+            <li>WhatsApp: (13) 99999-9999</li>
+            <li>Instagram: @verticeglasssteel</li>
+            <li>LinkedIn: Vertice</li>
+            <li>Santos / São Vicente - SP</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copy">
+        © 2026 Vertice. Precisão em vidro, estrutura em aço.
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
+
